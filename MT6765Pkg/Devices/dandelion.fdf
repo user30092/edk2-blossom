@@ -142,6 +142,7 @@ READ_LOCK_STATUS   = TRUE
   INF MT6765Pkg/Drivers/MT6765PkgDxe/MT6765PkgDxe.inf 
    
   INF MT6765Pkg/Drivers/Msdc0ProbeDxe/Msdc0ProbeDxe.inf
+  INF DandelionPkg/Drivers/MtkGpioDxe/MtkGpioDxe.inf
   # INF MT6765Pkg/Drivers/WdtDxe/WdtDxe.inf 
   INF MT6765Pkg/Drivers/LogoDxe/LogoDxe.inf 
  
