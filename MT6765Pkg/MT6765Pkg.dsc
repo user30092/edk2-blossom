@@ -212,6 +212,7 @@
   MT6765Pkg/Drivers/MT6765PkgDxe/MT6765PkgDxe.inf
   MT6765Pkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf
   MT6765Pkg/Drivers/Msdc0ProbeDxe/Msdc0ProbeDxe.inf
+  DandelionPkg/Drivers/MtkGpioDxe/MtkGpioDxe.inf
   MT6765Pkg/Drivers/LogoDxe/LogoDxe.inf
 
   #
