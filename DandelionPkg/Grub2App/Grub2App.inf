@@ -1,0 +1,15 @@
+[Defines]
+  INF_VERSION                    = 0x0001001B
+  BASE_NAME                      = Grub2App
+  FILE_GUID                      = 6B4E2D9A-6D41-4F8E-9B72-4C8D2A9F6101
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  BINARY_MODULE                  = TRUE
+
+[Sources]
+
+[Binaries.AARCH64]
+  PE32|Grub2.efi
+
+[Packages]
+  MdePkg/MdePkg.dec
