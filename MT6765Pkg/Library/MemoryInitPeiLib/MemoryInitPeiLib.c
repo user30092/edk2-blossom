@@ -89,7 +89,9 @@ MemoryPeim(IN EFI_PHYSICAL_ADDRESS UefiMemoryBase, IN UINT64 UefiMemorySize, IN 
         MemoryDescriptor[MAX_ARM_MEMORY_REGION_DESCRIPTOR_COUNT];
   UINTN Index = 0;
 
-  (VOID)FdtBlob;\n\n  // Ensure PcdSystemMemorySize has been set
+  (VOID)FdtBlob;
+
+  // Ensure PcdSystemMemorySize has been set
   ASSERT(PcdGet64(PcdSystemMemorySize) != 0);
 
   // Run through each memory descriptor
