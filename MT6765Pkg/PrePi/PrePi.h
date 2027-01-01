@@ -40,7 +40,8 @@ EFI_STATUS
 EFIAPI
 MemoryPeim (
   IN EFI_PHYSICAL_ADDRESS  UefiMemoryBase,
-  IN UINT64                UefiMemorySize
+  IN UINT64                UefiMemorySize,
+  IN CONST VOID            *FdtBlob
   );
 
 EFI_STATUS
