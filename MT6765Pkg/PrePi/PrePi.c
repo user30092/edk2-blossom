@@ -57,7 +57,7 @@ VOID UartInit(VOID)
        (CHAR16 *)PcdGetPtr(PcdFirmwareVersionString), __TIME__, __DATE__));
 }
 
-VOID Main (IN  UINT64  StartTimeStamp)
+VOID Main (IN  UINT64  StartTimeStamp, IN VOID *FdtBlob)
 {
   EFI_HOB_HANDOFF_INFO_TABLE  *HobList;
   EFI_STATUS                  Status;
@@ -102,7 +102,7 @@ VOID Main (IN  UINT64  StartTimeStamp)
       (VOID *)(UINTN)PcdGet64(PcdFdBaseAddress), PcdGet32(PcdFdSize));
 
   // Initialize MMU
-  Status = MemoryPeim(UefiMemoryBase, UefiMemorySize);
+  Status = MemoryPeim(UefiMemoryBase, UefiMemorySize, FdtBlob);
 
   if (EFI_ERROR(Status)) {
     DEBUG((EFI_D_ERROR, "Failed to configure MMU\n"));
@@ -140,9 +140,9 @@ VOID Main (IN  UINT64  StartTimeStamp)
 }
 
 VOID
-CEntryPoint ()
+CEntryPoint (IN VOID *FdtBlob)
 {
   UartInit();
   DisableWDT();
-  Main(0);
+  Main(0, FdtBlob);
 }
