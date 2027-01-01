@@ -98,14 +98,24 @@ static ARM_MEMORY_REGION_DESCRIPTOR_EX gDeviceMemoryDescriptorEx[] = {
     // --- efi fv vol (DXECore decompresses here, must be exec) ---
     { "UEFI FD",               0x50000000, 0x01000000, AddMem, SYS_MEM, SYS_MEM_CAP, BsCode, WRITE_BACK      }, // 16mb
 
-    // --- hlos handover (high) ---
-    { "HLOS High",             0x51000000, 0x2DC50000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN   }, // 733mb
+    // --- hlos handover (high), split around the fixed TEE reservation
+    { "HLOS High Lower",       0x51000000, 0x1F000000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN   },
+    { "TEE Reserved",          0x70000000, 0x02A00000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   },
+    { "HLOS High Upper",       0x72A00000, 0x0C250000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN   },
 
-    // --- fb (address fixed by bootloader,PcdMipiFrameBufferAddress)
-    { "Display Reserved",      0x7EC50000, 0x013B0000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   },
+    // This conservative block covers framebuffer, TEE secure memory, SSPM
+    // and log_store fixed reservations in the live dandelion FDT.
+    { "Display And SSPM Reserved", 0x7EC50000, 0x013B0000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN },
 
-    // --- upper 1g
-    { "HLOS Extended",         0x80000000, 0x40000000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN   }, // 1g
+    // --- upper 1g; split around fixed TEE/ATF/DRAMC reservations
+    { "HLOS Extended Lower",   0x80000000, 0x3FC00000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN   },
+    { "TEE Log Reserved",      0xBFC00000, 0x00020000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   },
+    { "HLOS Extended Mid 1",   0xBFC20000, 0x001E0000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN   },
+    { "ATF Log Reserved",      0xBFE00000, 0x00040000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   },
+    { "HLOS Extended Mid 2",   0xBFE40000, 0x00130000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN   },
+    { "ATF Ramdump Reserved",  0xBFF70000, 0x00080000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   },
+    { "HLOS Extended Upper",   0xBFFF0000, 0x0000F000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN   },
+    { "DRAMC Reserved",        0xBFFFF000, 0x00001000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   },
 
     { "Terminator", 0, 0, 0, 0, 0, 0, 0 }
 };
