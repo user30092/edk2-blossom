@@ -87,10 +87,10 @@ static ARM_MEMORY_REGION_DESCRIPTOR_EX gDeviceMemoryDescriptorEx[] = {
     { "HLOS Mid",              0x40C50000, 0x06B30000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN   }, // 107mb
 
     // --- mtk UwU reserved (SCP,SSPM,MCUPM,DSP) ---
-    { "MTK Reserved",          0x47780000, 0x00600000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   }, // 6mb
+    { "MTK NoMap Reserved",     0x47780000, 0x00600000, HobOnlyNoCacheSetting, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   }, // 6mb
 
     // --- atf (el3, psci, smc handlers) ---
-    { "ATF Reserved",          0x47D80000, 0x00050000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   }, // 320kb
+    { "ATF NoMap Reserved",     0x47D80000, 0x00050000, HobOnlyNoCacheSetting, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   }, // 320kb
 
     // --- hlos handover (main) ---
     { "HLOS Main",             0x47DD0000, 0x08230000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN   }, // 130mb
@@ -100,22 +100,26 @@ static ARM_MEMORY_REGION_DESCRIPTOR_EX gDeviceMemoryDescriptorEx[] = {
 
     // --- hlos handover (high), split around the fixed TEE reservation
     { "HLOS High Lower",       0x51000000, 0x1F000000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN   },
-    { "TEE Reserved",          0x70000000, 0x02A00000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   },
+    { "TEE NoMap Reserved",     0x70000000, 0x02A00000, HobOnlyNoCacheSetting, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   },
     { "HLOS High Upper",       0x72A00000, 0x0C250000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN   },
 
-    // This conservative block covers framebuffer, TEE secure memory, SSPM
-    // and log_store fixed reservations in the live dandelion FDT.
-    { "Display And SSPM Reserved", 0x7EC50000, 0x013B0000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN },
+    // The FDT marks framebuffer, TEE secure memory and SSPM as no-map.
+    // log_store has a fixed reg but no no-map property, so it remains mapped.
+    { "Framebuffer NoMap",     0x7EC50000, 0x00FB0000, HobOnlyNoCacheSetting, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN },
+    { "TEE Secure NoMap",      0x7FC00000, 0x00200000, HobOnlyNoCacheSetting, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN },
+    { "HLOS High Gap",         0x7FE00000, 0x00100000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN   },
+    { "SSPM NoMap",            0x7FF00000, 0x000C0000, HobOnlyNoCacheSetting, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN },
+    { "log_store Reserved",    0x7FFC0000, 0x00040000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   },
 
     // --- upper 1g; split around fixed TEE/ATF/DRAMC reservations
     { "HLOS Extended Lower",   0x80000000, 0x3FC00000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN   },
-    { "TEE Log Reserved",      0xBFC00000, 0x00020000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   },
+    { "TEE Log NoMap",         0xBFC00000, 0x00020000, HobOnlyNoCacheSetting, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   },
     { "HLOS Extended Mid 1",   0xBFC20000, 0x001E0000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN   },
-    { "ATF Log Reserved",      0xBFE00000, 0x00040000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   },
+    { "ATF Log NoMap",         0xBFE00000, 0x00040000, HobOnlyNoCacheSetting, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   },
     { "HLOS Extended Mid 2",   0xBFE40000, 0x00130000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN   },
-    { "ATF Ramdump Reserved",  0xBFF70000, 0x00080000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   },
+    { "ATF Ramdump NoMap",     0xBFF70000, 0x00080000, HobOnlyNoCacheSetting, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   },
     { "HLOS Extended Upper",   0xBFFF0000, 0x0000F000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN   },
-    { "DRAMC Reserved",        0xBFFFF000, 0x00001000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   },
+    { "DRAMC NoMap",           0xBFFFF000, 0x00001000, HobOnlyNoCacheSetting, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN   },
 
     { "Terminator", 0, 0, 0, 0, 0, 0, 0 }
 };
