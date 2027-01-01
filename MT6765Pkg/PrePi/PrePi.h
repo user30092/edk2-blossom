@@ -40,11 +40,8 @@ EFI_STATUS
 EFIAPI
 MemoryPeim (
   IN EFI_PHYSICAL_ADDRESS  UefiMemoryBase,
-  IN UINT64                UefiMemorySize
-#ifdef DANDELION_FDT_MEMORY_MAP
-  ,
+  IN UINT64                UefiMemorySize,
   IN CONST VOID            *FdtBlob
-#endif
   );
 
 EFI_STATUS
