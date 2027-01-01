@@ -26,7 +26,9 @@ _StackSize:
   .quad FixedPcdGet32(PcdPrePiStackSize)
 
 
-_ModuleEntryPoint:  
+_ModuleEntryPoint:
+  /* Preserve the AArch64 boot protocol FDT pointer from x0. */
+  mov x20, x0
   mov x0, #0
 
   /* Know about the current CPU index */
@@ -105,10 +107,8 @@ _EnableCache:
   bl ASM_PFX(ArmEnableDataCache)
 
 _PrepareArguments:
-  /* x0 = _StackBase and x1 = _StackSize */
-  ldr x0, _StackBase     /* Stack base arg0 */
-  ldr x1, _StackSize     /* Stack size arg1 */
-
+  /* Pass the original FDT pointer from the LK/BootShim entry ABI. */
+  mov x0, x20
   bl CEntryPoint
 
 .align 3
