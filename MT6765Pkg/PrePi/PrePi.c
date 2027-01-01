@@ -57,11 +57,7 @@ VOID UartInit(VOID)
        (CHAR16 *)PcdGetPtr(PcdFirmwareVersionString), __TIME__, __DATE__));
 }
 
-#ifdef DANDELION_FDT_MEMORY_MAP
 VOID Main (IN  UINT64  StartTimeStamp, IN VOID *FdtBlob)
-#else
-VOID Main (IN  UINT64  StartTimeStamp)
-#endif
 {
   EFI_HOB_HANDOFF_INFO_TABLE  *HobList;
   EFI_STATUS                  Status;
@@ -106,11 +102,7 @@ VOID Main (IN  UINT64  StartTimeStamp)
       (VOID *)(UINTN)PcdGet64(PcdFdBaseAddress), PcdGet32(PcdFdSize));
 
   // Initialize MMU
-  #ifdef DANDELION_FDT_MEMORY_MAP
   Status = MemoryPeim(UefiMemoryBase, UefiMemorySize, FdtBlob);
-#else
-  Status = MemoryPeim(UefiMemoryBase, UefiMemorySize);
-#endif
 
   if (EFI_ERROR(Status)) {
     DEBUG((EFI_D_ERROR, "Failed to configure MMU\n"));
@@ -148,17 +140,9 @@ VOID Main (IN  UINT64  StartTimeStamp)
 }
 
 VOID
-#ifdef DANDELION_FDT_MEMORY_MAP
 CEntryPoint (IN VOID *FdtBlob)
-#else
-CEntryPoint ()
-#endif
 {
   UartInit();
   DisableWDT();
-#ifdef DANDELION_FDT_MEMORY_MAP
-  Main(0, FdtBlob);
-#else
-  Main(0);
-#endif
+Main(0, FdtBlob);
 }
